@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Youcef Ahfir • Community Manager & Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* === كل الـ CSS موجود كما هو سابقاً === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #1a1a24;
+      --accent: #f97316;
+      --accent2: #fb923c;
+      --accent-glow: rgba(249, 115, 22, 0.2);
+      --text: #f1f0ee;
+      --muted: #8888a0;
+      --border: #222233;
+      --radius: 16px;
+      --success: #22c55e;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden;
+      transition: font-family 0.3s;
+    }
+    body.lang-fr,
+    body.lang-en {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+
+    /* --- NAV --- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0.7rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    body.lang-ar nav { direction: rtl; }
+    body.lang-fr nav,
+    body.lang-en nav { direction: ltr; }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #fff 30%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    body.lang-ar .nav-links a::after { left: auto; right: 0; }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.45rem 1.5rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s;
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.15);
+    }
+    .nav-cta:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(249, 115, 22, 0.3);
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: flex;
+      gap: 0.3rem;
+      align-items: center;
+      background: var(--bg3);
+      border-radius: 40px;
+      padding: 0.2rem 0.4rem;
+      border: 1px solid var(--border);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 0.25rem 0.6rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: inherit;
+      text-transform: uppercase;
+    }
+    .lang-btn:hover { color: #fff; }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* --- TICKER --- */
+    .ticker {
+      background: linear-gradient(90deg, #0f0a0a, #1f120a);
+      padding: 0.5rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      margin-top: 58px;
+      border-top: 1px solid rgba(249, 115, 22, 0.12);
+      border-bottom: 1px solid rgba(249, 115, 22, 0.12);
+      direction: ltr;
+    }
+    .ticker-inner {
+      display: inline-flex;
+      gap: 3.5rem;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-item {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #ddd;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Inter', sans-serif;
+    }
+    .ticker-item::before {
+      content: '✦';
+      color: var(--accent);
+      opacity: 0.8;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* --- HERO --- */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      padding: 4rem 2.5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+    body.lang-ar .hero::after {
+      content: '';
+      position: absolute;
+      left: -5%;
+      top: 10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    body.lang-fr .hero::after,
+    body.lang-en .hero::after {
+      content: '';
+      position: absolute;
+      right: -5%;
+      top: 10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(249, 115, 22, 0.1);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(249, 115, 22, 0.2);
+      border-radius: 100px;
+      padding: 0.35rem 1.2rem 0.35rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 1.8rem;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,
+      100% { opacity: 1;
+        transform: scale(1); }
+      50% { opacity: 0.4;
+        transform: scale(1.4); }
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', 'Cairo', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 0.8rem;
+    }
+    h1 .accent {
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 550px;
+      margin-bottom: 2.2rem;
+      line-height: 1.8;
+    }
+    .hero-sub .highlight-text {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      box-shadow: 0 4px 20px rgba(249, 115, 22, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(249, 115, 22, 0.35);
+    }
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text);
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      backdrop-filter: blur(4px);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(249, 115, 22, 0.06);
+    }
+    body.lang-ar .btn-primary i,
+    body.lang-ar .btn-secondary i { transform: rotate(180deg); }
+
+    .stats {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .stat {
+      border-left: 2px solid var(--accent);
+      padding-left: 1rem;
+    }
+    body.lang-ar .stat {
+      border-left: none;
+      border-right: 2px solid var(--accent);
+      padding-left: 0;
+      padding-right: 1rem;
+    }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* --- SECTIONS --- */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2.5rem;
+    }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', 'Cairo', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 0.5rem;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 480px;
+      margin-bottom: 2.8rem;
+    }
+    body.lang-ar .section-desc { max-width: 480px; }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* --- ABOUT --- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+    .about-text .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .about-text .badge-list span {
+      background: rgba(249, 115, 22, 0.08);
+      border: 1px solid rgba(249, 115, 22, 0.12);
+      border-radius: 40px;
+      padding: 0.2rem 1rem;
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .about-cv-highlights {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+    }
+    .about-cv-highlights h3 {
+      font-family: 'Space Grotesk', 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    .cv-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .cv-item i {
+      color: var(--accent);
+      font-size: 1rem;
+      margin-top: 0.2rem;
+      min-width: 20px;
+    }
+    .cv-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* --- SERVICES --- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      transition: all 0.25s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(249, 115, 22, 0.4);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      background: var(--bg3);
+    }
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(249, 115, 22, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+    .service-card h3 {
+      font-family: 'Space Grotesk', 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .service-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* --- PROJECTS --- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(249, 115, 22, 0.4);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+    }
+    .project-thumb {
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-thumb.t1 { background: linear-gradient(135deg, #1a0a00, #3d1a00); }
+    .project-thumb.t2 { background: linear-gradient(135deg, #00130a, #003020); }
+    .project-thumb.t3 { background: linear-gradient(135deg, #0a0014, #1e0038); }
+    .project-thumb.t4 { background: linear-gradient(135deg, #130009, #350020); }
+    .project-label {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.8rem;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 40px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.25rem 0.9rem;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    body.lang-fr .project-label,
+    body.lang-en .project-label { right: auto; left: 0.8rem; }
+    .project-body { padding: 1.4rem 1.4rem 1.6rem; }
+    .project-body h3 {
+      font-family: 'Space Grotesk', 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .project-body p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .result-compare {
+      display: flex;
+      gap: 1rem;
+      background: var(--bg3);
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      margin: 0.6rem 0 0.8rem;
+      border-left: 3px solid var(--accent);
+      flex-wrap: wrap;
+    }
+    body.lang-ar .result-compare { border-left: none; border-right: 3px solid var(--accent); }
+    .result-compare .before { color: #f87171; font-weight: 600; font-size: 0.8rem; }
+    .result-compare .after { color: #4ade80; font-weight: 600; font-size: 0.8rem; }
+    .result-compare .arrow { color: var(--muted); font-size: 0.7rem; }
+    .result-compare .highlight { color: var(--accent); font-weight: 700; }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+    .tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      background: rgba(249, 115, 22, 0.08);
+      color: var(--accent);
+      font-weight: 500;
+      border: 1px solid rgba(249, 115, 22, 0.1);
+    }
+
+    /* --- REELS (فيديوهات) --- */
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+    .reel-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .reel-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 48px rgba(249, 115, 22, 0.2);
+    }
+    .reel-card .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000;
+      overflow: hidden;
+    }
+    .reel-card .video-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .reel-card .reel-info {
+      padding: 1rem 1.2rem 1.2rem;
+    }
+    .reel-card .reel-info .reel-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      color: var(--text);
+    }
+    .reel-card .reel-info .reel-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .reel-card .reel-info .reel-meta {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .reel-card .reel-info .reel-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .reel-card .reel-info .reel-meta i {
+      color: var(--accent);
+    }
+    .reel-card .reel-tag {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.8rem;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      border-radius: 40px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.6rem;
+      color: #fff;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    body.lang-ar .reel-card .reel-tag { right: auto; left: 0.8rem; }
+    .reel-card .play-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(249, 115, 22, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #fff;
+      transition: all 0.3s;
+      box-shadow: 0 0 30px rgba(249, 115, 22, 0.3);
+      pointer-events: none;
+    }
+    .reel-card:hover .play-overlay {
+      transform: translate(-50%, -50%) scale(1.1);
+      box-shadow: 0 0 50px rgba(249, 115, 22, 0.5);
+    }
+
+    /* --- CANVA --- */
+    .canva-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.2rem;
+      margin: 1.8rem 0 0.5rem;
+    }
+    .canva-item {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .canva-item:hover {
+      border-color: var(--accent);
+      transform: scale(1.02);
+      background: var(--bg2);
+    }
+    .canva-item .preview { font-size: 2.4rem; margin-bottom: 0.3rem; }
+    .canva-item .label { font-size: 0.7rem; color: var(--muted); font-weight: 500; }
+    .canva-item .badge {
+      font-size: 0.6rem;
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--accent);
+      padding: 0.15rem 0.6rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin-top: 0.3rem;
+    }
+
+    /* --- SKILLS --- */
+    .skills-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+    }
+    .skill-group h4 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+    .skill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+    }
+    .skill-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      min-width: 100px;
+    }
+    .skill-bar-wrap {
+      flex: 1;
+      margin: 0 0.8rem;
+      height: 5px;
+      background: var(--bg3);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .skill-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #fb923c);
+      border-radius: 99px;
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .skill-pct {
+      font-size: 0.75rem;
+      color: var(--muted);
+      min-width: 30px;
+      text-align: right;
+    }
+    body.lang-ar .skill-pct { text-align: left; }
+
+    .tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+    .tool-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 60px;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: var(--bg2);
+      transition: all 0.2s;
+    }
+    .tool-pill:hover {
+      border-color: var(--accent);
+      background: rgba(249, 115, 22, 0.05);
+    }
+    .tool-pill i { color: var(--accent); }
+
+    /* --- NEWSLETTER --- */
+    .newsletter-box {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 2rem 1.8rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .newsletter-box::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.05) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    body.lang-ar .newsletter-box::before { left: -20%; }
+    body.lang-fr .newsletter-box::before,
+    body.lang-en .newsletter-box::before { right: -20%; }
+
+    .newsletter-box h3 {
+      font-family: 'Space Grotesk', 'Cairo', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .newsletter-box p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 0.8rem;
+      max-width: 500px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .newsletter-form input {
+      flex: 1;
+      min-width: 200px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 60px;
+      padding: 0.7rem 1.2rem;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .newsletter-form input:focus { border-color: var(--accent); }
+    .newsletter-form button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 60px;
+      padding: 0.7rem 1.8rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .newsletter-form button:hover {
+      transform: scale(1.03);
+      opacity: 0.92;
+    }
+    .newsletter-success {
+      display: none;
+      color: var(--success);
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .newsletter-success.show { display: block; }
+
+    /* --- CONTACT (FormSubmit) --- */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .contact-info p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .contact-item:hover { color: var(--accent); }
+    .contact-item i {
+      width: 38px;
+      height: 38px;
+      background: var(--bg3);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--accent);
+      transition: background 0.2s;
+    }
+    .contact-item:hover i { background: rgba(249, 115, 22, 0.15); }
+
+    .social-links {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1.8rem;
+    }
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: rgba(249, 115, 22, 0.05);
+    }
+
+    /* --- FORMULAIRE CONTACT AVEC FORMSUBMIT --- */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 1.2rem;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+      width: 100%;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.08);
+    }
+    .contact-form textarea { min-height: 120px; }
+    .contact-form button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 60px;
+      padding: 0.9rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: inherit;
+      box-shadow: 0 4px 16px rgba(249, 115, 22, 0.2);
+    }
+    .contact-form button:hover {
+      transform: scale(1.02);
+      opacity: 0.92;
+    }
+    /* Champ caché pour FormSubmit */
+    .contact-form input[type="hidden"] { display: none; }
+
+    /* --- TOAST --- */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      max-width: 400px;
+    }
+    body.lang-ar .toast { left: auto; right: 2rem; }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast.success { border-left: 4px solid var(--success); }
+    body.lang-ar .toast.success { border-left: none; border-right: 4px solid var(--success); }
+    .toast .toast-icon { margin-right: 0.6rem; }
+    body.lang-ar .toast .toast-icon { margin-right: 0; margin-left: 0.6rem; }
+
+    /* --- FOOTER --- */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer span { color: var(--accent); }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 768px) {
+      nav { padding: 0.7rem 1.2rem; flex-wrap: wrap; gap: 0.5rem; }
+      .nav-links { display: none; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .hero { padding: 2rem 1.2rem; }
+      section { padding: 3rem 1.2rem; }
+      .stats { gap: 1.5rem; }
+      .newsletter-form input { min-width: 150px; }
+      .lang-switcher { order: 2; }
+      .reels-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 2.6rem; }
+      .hero-sub { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body class="lang-ar" id="app">
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">YA<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about" data-i18n="nav.about">من أنا</a></li>
+      <li><a href="#services" data-i18n="nav.services">خدمات</a></li>
+      <li><a href="#projects" data-i18n="nav.projects">مشاريع</a></li>
+      <li><a href="#reels" data-i18n="nav.reels">Reels</a></li>
+      <li><a href="#skills" data-i18n="nav.skills">مهارات</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">اتصل</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ar" onclick="switchLang('ar')">🇸🇦 ع</button>
+        <button class="lang-btn" data-lang="fr" onclick="switchLang('fr')">🇫🇷 F</button>
+        <button class="lang-btn" data-lang="en" onclick="switchLang('en')">🇬🇧 E</button>
+      </div>
+      <a href="#contact" class="nav-cta" data-i18n="nav.cta">تواصل معي</a>
+    </div>
+  </nav>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">Community Management</span>
+      <span class="ticker-item">Web Development</span>
+      <span class="ticker-item">Data Analysis</span>
+      <span class="ticker-item">Digital Marketing</span>
+      <span class="ticker-item">SEO & Ads</span>
+      <span class="ticker-item">Power BI & Python</span>
+      <span class="ticker-item">E-commerce Strategy</span>
+      <span class="ticker-item">Content Creation</span>
+      <span class="ticker-item">Community Management</span>
+      <span class="ticker-item">Web Development</span>
+      <span class="ticker-item">Data Analysis</span>
+      <span class="ticker-item">Digital Marketing</span>
+      <span class="ticker-item">SEO & Ads</span>
+      <span class="ticker-item">Power BI & Python</span>
+      <span class="ticker-item">E-commerce Strategy</span>
+      <span class="ticker-item">Content Creation</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-badge" data-i18n="hero.badge">متاح لمشاريع جديدة</div>
+      <h1 data-i18n="hero.name">يوسف<br><span class="accent">أخفير</span></h1>
+      <p class="hero-sub" data-i18n="hero.sub">
+        <span class="highlight-text">Community Manager</span> • 
+        <span class="highlight-text">Web Developer</span> • 
+        <span class="highlight-text">Data Analyst</span><br>
+        أحوِّل الأفكار إلى حضور رقمي مؤثر، وأحوِّل البيانات إلى استراتيجيات نمو.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary" data-i18n="hero.btn_projects"><i class="fas fa-arrow-left"></i> مشاهدة المشاريع</a>
+        <a href="#contact" class="btn-secondary" data-i18n="hero.btn_contact"><i class="fas fa-arrow-left"></i> تواصل معي</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num">50+</div><div class="stat-label" data-i18n="stat.projects">مشروع منجز</div></div>
+        <div class="stat"><div class="stat-num">30+</div><div class="stat-label" data-i18n="stat.clients">عميل راضٍ</div></div>
+        <div class="stat"><div class="stat-num">5M+</div><div class="stat-label" data-i18n="stat.reach">وصول مولّد</div></div>
+        <div class="stat"><div class="stat-num">4+</div><div class="stat-label" data-i18n="stat.experience">سنوات خبرة</div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label" data-i18n="about.label">من أنا</p>
+    <h2 class="section-title" data-i18n="about.title">نبذة عني</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-i18n="about.p1">
+          <strong>يوسف أخفير</strong> — حاصل على ليسانس في <strong>الاحتمالات والإحصاء</strong> من جامعة العلوم والتكنولوجيا هواري بومدين (USTHB). 
+          أجمع بين الخبرة التقنية في <strong>تحليل البيانات</strong> ومهارات قوية في <strong>تطوير الويب</strong> و<strong>التسويق الرقمي</strong>.
+        </p>
+        <p data-i18n="about.p2">
+          شغوف بالأتمتة وتحسين العمليات، أتقن أدوات دعم القرار (Power BI) وتقنيات الويب لتصميم حلول فعالة، 
+          وتحويل البيانات إلى استراتيجيات نمو ملموسة.
+        </p>
+        <div class="badge-list">
+          <span>📊 Data Analysis</span>
+          <span>💻 Web Developer</span>
+          <span>📈 Digital Marketing</span>
+          <span>🎯 SEO & Ads</span>
+          <span>🧠 Power BI</span>
+          <span>🐍 Python</span>
+        </div>
+      </div>
+      <div class="about-cv-highlights">
+        <h3 data-i18n="about.highlights_title">📋 أبرز الخبرات</h3>
+        <div class="cv-item">
+          <i class="fas fa-briefcase"></i>
+          <div><strong data-i18n="cv.ooredoo_title">متدرب</strong> <span data-i18n="cv.ooredoo">— Ooredoo Algérie (6 أشهر، 2024)</span></div>
+        </div>
+        <div class="cv-item">
+          <i class="fas fa-briefcase"></i>
+          <div><strong data-i18n="cv.condia_title">متدرب</strong> <span data-i18n="cv.condia">— Condia (3 أشهر، 2023)</span></div>
+        </div>
+        <div class="cv-item">
+          <i class="fas fa-store"></i>
+          <div><strong data-i18n="cv.freelance_title">خبير E-commerce و Digital Marketing</strong> <span data-i18n="cv.freelance">— مستقل / مشاريع شخصية (2021 - الآن)</span></div>
+        </div>
+        <div class="cv-item">
+          <i class="fas fa-building"></i>
+          <div><strong data-i18n="cv.admin_title">موظف إداري</strong> <span data-i18n="cv.admin">— مدرسة خاصة، تيبازة (2022 - 2024)</span></div>
+        </div>
+        <div class="cv-item" style="margin-top:0.8rem;border-top:1px solid var(--border);padding-top:0.8rem;">
+          <i class="fas fa-graduation-cap"></i>
+          <div><strong data-i18n="cv.education_title">ليسانس في الاحتمالات والإحصاء</strong> <span data-i18n="cv.education">— USTHB (2021) • معدل: 15.44</span></div>
+        </div>
+        <div class="cv-item">
+          <i class="fas fa-language"></i>
+          <div><strong data-i18n="cv.languages_title">اللغات:</strong> <span data-i18n="cv.languages">العربية (لغة أم)، الفرنسية، الإنجليزية</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- SERVICES -->
+  <section id="services">
+    <p class="section-label" data-i18n="services.label">ما أقدمه</p>
+    <h2 class="section-title" data-i18n="services.title">خدماتي</h2>
+    <p class="section-desc" data-i18n="services.desc">من الاستراتيجية إلى المحتوى، أُدير حضورك على وسائل التواصل الاجتماعي من الألف إلى الياء.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-bullhorn"></i></div>
+        <h3 data-i18n="s1.title">استراتيجية وسائل التواصل</h3>
+        <p data-i18n="s1.desc">إعداد استراتيجيات مخصصة تتماشى مع أهداف عملك والجمهور المستهدف.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-pen-nib"></i></div>
+        <h3 data-i18n="s2.title">إنشاء المحتوى</h3>
+        <p data-i18n="s2.desc">كتابة منشورات، ستوريات، وكابات جذابة لـ Instagram، Facebook، TikTok، LinkedIn.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-users"></i></div>
+        <h3 data-i18n="s3.title">إدارة المجتمع</h3>
+        <p data-i18n="s3.desc">تنشيط وتنظيم مجتمعاتك، الرد على التعليقات والرسائل، وبناء الولاء.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+        <h3 data-i18n="s4.title">تحليل البيانات والتقارير</h3>
+        <p data-i18n="s4.desc">متابعة مؤشرات الأداء، تقارير شهرية مفصلة، وتحسين مستمر للأداء.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-rectangle-ad"></i></div>
+        <h3 data-i18n="s5.title">الإعلانات المدفوعة</h3>
+        <p data-i18n="s5.desc">إنشاء وإدارة حملات Meta Ads و TikTok Ads مع تحسين العائد على الاستثمار.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-code"></i></div>
+        <h3 data-i18n="s6.title">تطوير الويب</h3>
+        <p data-i18n="s6.desc">تصميم وتطوير مواقع إلكترونية، متاجر إلكترونية، وحلول ويب مخصصة.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label" data-i18n="projects.label">المشاريع</p>
+    <h2 class="section-title" data-i18n="projects.title">مشاريع حديثة</h2>
+    <p class="section-desc" data-i18n="projects.desc">نماذج من التعاونات والحملات التي قمت بها.</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-thumb t1"><span>🛍️</span><span class="project-label" data-i18n="p1.label">E-commerce</span></div>
+        <div class="project-body">
+          <h3 data-i18n="p1.title">متجر أزياء جزائري</h3>
+          <p data-i18n="p1.desc">إدارة كاملة لوسائل التواصل الاجتماعي — إطلاق مجموعة مع 50K مشاهدة.</p>
+          <div class="result-compare">
+            <span class="before" data-i18n="p1.before">⬇️ قبل: 2.5% تفاعل</span>
+            <span class="arrow">→</span>
+            <span class="after" data-i18n="p1.after">⬆️ بعد: <span class="highlight">+280%</span> تفاعل</span>
+          </div>
+          <div class="project-tags"><span class="tag">Instagram</span><span class="tag">Reels</span><span class="tag">Meta Ads</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t2"><span>🎓</span><span class="project-label" data-i18n="p2.label">تعليم</span></div>
+        <div class="project-body">
+          <h3 data-i18n="p2.title">مدرسة EVA للتكوين</h3>
+          <p data-i18n="p2.desc">استراتيجية رقمية شاملة — إنشاء صفحة Facebook، حملات العودة إلى المدرسة.</p>
+          <div class="result-compare">
+            <span class="before" data-i18n="p2.before">⬇️ قبل: 0 تسجيل/شهر</span>
+            <span class="arrow">→</span>
+            <span class="after" data-i18n="p2.after">⬆️ بعد: <span class="highlight">+500</span> تسجيل</span>
+          </div>
+          <div class="project-tags"><span class="tag">Facebook</span><span class="tag">محتوى</span><span class="tag">حملات</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t3"><span>🏥</span><span class="project-label" data-i18n="p3.label">صحة</span></div>
+        <div class="project-body">
+          <h3 data-i18n="p3.title">عيادة خاصة — الجزائر</h3>
+          <p data-i18n="p3.desc">إعادة تصميم الحضور الرقمي، محتوى توعوي صحي.</p>
+          <div class="result-compare">
+            <span class="before" data-i18n="p3.before">⬇️ قبل: 200 متابع</span>
+            <span class="arrow">→</span>
+            <span class="after" data-i18n="p3.after">⬆️ بعد: <span class="highlight">+1.2K</span> متابع/شهر</span>
+          </div>
+          <div class="project-tags"><span class="tag">Instagram</span><span class="tag">LinkedIn</span><span class="tag">Storytelling</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t4"><span>🍽️</span><span class="project-label" data-i18n="p4.label">مطاعم</span></div>
+        <div class="project-body">
+          <h3 data-i18n="p4.title">مطعم — تيبازة</h3>
+          <p data-i18n="p4.desc">إطلاق رقمي شامل، تصوير فوتوغرافي وفيديو، حملة افتتاح.</p>
+          <div class="result-compare">
+            <span class="before" data-i18n="p4.before">⬇️ قبل: 0 ظهور</span>
+            <span class="arrow">→</span>
+            <span class="after" data-i18n="p4.after">⬆️ بعد: <span class="highlight">100K+</span> ظهور</span>
+          </div>
+          <div class="project-tags"><span class="tag">TikTok</span><span class="tag">Instagram</span><span class="tag">UGC</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- REELS -->
+  <section id="reels">
+    <p class="section-label" data-i18n="reels.label">🎬 Reels & Vidéos</p>
+    <h2 class="section-title" data-i18n="reels.title">آخر الفيديوهات</h2>
+    <p class="section-desc" data-i18n="reels.desc">مقاطع فيديو حقيقية من قناتي على يوتيوب وإنستغرام.</p>
+    <div class="reels-grid">
+      <div class="reel-card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen loading="lazy"></iframe>
+          <div class="reel-tag">🎬 YouTube</div>
+          <div class="play-overlay"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="reel-info">
+          <div class="reel-title" data-i18n="reel1.title">كيفية تسويق الأزياء عبر الإنترنت</div>
+          <div class="reel-desc" data-i18n="reel1.sub">نصائح عملية لزيادة مبيعات الملابس</div>
+          <div class="reel-meta">
+            <span><i class="fas fa-eye"></i> 12.5K</span>
+            <span><i class="fas fa-clock"></i> 4:32</span>
+          </div>
+        </div>
+      </div>
+      <div class="reel-card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/9bZkp7q19f0" allowfullscreen loading="lazy"></iframe>
+          <div class="reel-tag">🎬 YouTube</div>
+          <div class="play-overlay"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="reel-info">
+          <div class="reel-title" data-i18n="reel2.title">تحليل البيانات في التسويق الرقمي</div>
+          <div class="reel-desc" data-i18n="reel2.sub">كيف تستخدم Power BI لفهم جمهورك</div>
+          <div class="reel-meta">
+            <span><i class="fas fa-eye"></i> 8.7K</span>
+            <span><i class="fas fa-clock"></i> 6:15</span>
+          </div>
+        </div>
+      </div>
+      <div class="reel-card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/fJ9rUzIMcZQ" allowfullscreen loading="lazy"></iframe>
+          <div class="reel-tag">🎬 YouTube</div>
+          <div class="play-overlay"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="reel-info">
+          <div class="reel-title" data-i18n="reel3.title">إطلاق حملة إعلانية ناجحة</div>
+          <div class="reel-desc" data-i18n="reel3.sub">خطوات بسيطة لزيادة المبيعات</div>
+          <div class="reel-meta">
+            <span><i class="fas fa-eye"></i> 15.2K</span>
+            <span><i class="fas fa-clock"></i> 5:48</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="color: var(--muted); font-size: 0.8rem; text-align: center; margin-top: 2rem;" data-i18n="reels.note">
+      💡 يمكنك استبدال روابط الفيديوهات بروابطك الحقيقية من YouTube
+    </p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- CANVA -->
+  <section id="canva">
+    <p class="section-label" data-i18n="canva.label">تصميمات Canva</p>
+    <h2 class="section-title" data-i18n="canva.title">بعض الإبداعات</h2>
+    <p class="section-desc" data-i18n="canva.desc">منشورات، ستوريات، أغلفة وقوالب من تصميمي على Canva.</p>
+    <div class="canva-showcase">
+      <div class="canva-item"><div class="preview">🎨</div><div class="label" data-i18n="canva.item1">منشور Instagram</div><span class="badge" data-i18n="canva.b1">قالب</span></div>
+      <div class="canva-item"><div class="preview">📱</div><div class="label" data-i18n="canva.item2">ستوري متحركة</div><span class="badge" data-i18n="canva.b2">Canva Pro</span></div>
+      <div class="canva-item"><div class="preview">📄</div><div class="label" data-i18n="canva.item3">غلاف Facebook</div><span class="badge" data-i18n="canva.b3">هوية</span></div>
+      <div class="canva-item"><div class="preview">🖼️</div><div class="label" data-i18n="canva.item4">كاروسيل</div><span class="badge" data-i18n="canva.b4">UGC</span></div>
+      <div class="canva-item"><div class="preview">📊</div><div class="label" data-i18n="canva.item5">تقرير بصري</div><span class="badge" data-i18n="canva.b5">تحليل</span></div>
+      <div class="canva-item"><div class="preview">🎬</div><div class="label" data-i18n="canva.item6">صورة مصغرة Reel</div><span class="badge" data-i18n="canva.b6">TikTok</span></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label" data-i18n="skills.label">المهارات</p>
+    <h2 class="section-title" data-i18n="skills.title">مستواي</h2>
+    <p class="section-desc" data-i18n="skills.desc">إتقان المنصات، الأدوات، وتقنيات التسويق الرقمي.</p>
+    <div class="skills-wrap">
+      <div class="skill-group">
+        <h4 data-i18n="sk1.title">📱 منصات التواصل</h4>
+        <div class="skill-row"><span class="skill-name">Instagram</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="95"></div></div><span class="skill-pct">95%</span></div>
+        <div class="skill-row"><span class="skill-name">Facebook</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="92"></div></div><span class="skill-pct">92%</span></div>
+        <div class="skill-row"><span class="skill-name">TikTok</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div><span class="skill-pct">85%</span></div>
+        <div class="skill-row"><span class="skill-name">LinkedIn</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="78"></div></div><span class="skill-pct">78%</span></div>
+        <div class="skill-row"><span class="skill-name">YouTube</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="70"></div></div><span class="skill-pct">70%</span></div>
+      </div>
+      <div class="skill-group">
+        <h4 data-i18n="sk2.title">💻 تقنيات ويب وبرمجة</h4>
+        <div class="skill-row"><span class="skill-name">HTML / CSS</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="90"></div></div><span class="skill-pct">90%</span></div>
+        <div class="skill-row"><span class="skill-name">JavaScript</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="75"></div></div><span class="skill-pct">75%</span></div>
+        <div class="skill-row"><span class="skill-name">Python</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="80"></div></div><span class="skill-pct">80%</span></div>
+        <div class="skill-row"><span class="skill-name">SQL</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="70"></div></div><span class="skill-pct">70%</span></div>
+        <div class="skill-row"><span class="skill-name">Power BI</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div><span class="skill-pct">85%</span></div>
+      </div>
+      <div class="skill-group">
+        <h4 data-i18n="sk3.title">📊 تسويق وتحليل</h4>
+        <div class="skill-row"><span class="skill-name">Copywriting</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="90"></div></div><span class="skill-pct">90%</span></div>
+        <div class="skill-row"><span class="skill-name" data-i18n="sk3.s1">استراتيجية رقمية</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="88"></div></div><span class="skill-pct">88%</span></div>
+        <div class="skill-row"><span class="skill-name">Meta Ads</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="80"></div></div><span class="skill-pct">80%</span></div>
+        <div class="skill-row"><span class="skill-name">Google Ads</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="75"></div></div><span class="skill-pct">75%</span></div>
+        <div class="skill-row"><span class="skill-name">SEO</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="82"></div></div><span class="skill-pct">82%</span></div>
+      </div>
+    </div>
+    <div style="margin-top: 2.5rem;">
+      <p class="section-label" style="margin-bottom: 0.6rem;" data-i18n="tools.label">الأدوات المستخدمة</p>
+      <div class="tools-grid">
+        <div class="tool-pill"><i class="fas fa-wand-magic-sparkles"></i> Canva</div>
+        <div class="tool-pill"><i class="fab fa-python"></i> Python</div>
+        <div class="tool-pill"><i class="fas fa-chart-pie"></i> Power BI</div>
+        <div class="tool-pill"><i class="fas fa-database"></i> SQL</div>
+        <div class="tool-pill"><i class="fas fa-code"></i> VS Code</div>
+        <div class="tool-pill"><i class="fas fa-calendar"></i> Meta Business Suite</div>
+        <div class="tool-pill"><i class="fas fa-clock"></i> Buffer / Hootsuite</div>
+        <div class="tool-pill"><i class="fas fa-chart-bar"></i> Google Analytics</div>
+        <div class="tool-pill"><i class="fas fa-video"></i> CapCut</div>
+        <div class="tool-pill"><i class="fas fa-robot"></i> ChatGPT / Claude</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- CONTACT + NEWSLETTER -->
+  <section id="contact">
+    <p class="section-label" data-i18n="contact.label">اتصل بي</p>
+    <h2 class="section-title" data-i18n="contact.title">لنعمل معاً</h2>
+
+    <!-- NEWSLETTER -->
+    <div class="newsletter-box">
+      <h3 data-i18n="news.title">📬 ابقَ على اطلاع</h3>
+      <p data-i18n="news.desc">اشترك لتصلك نصائحي، دراسات الحالة، والعروض الحصرية مباشرة إلى بريدك الإلكتروني.</p>
+      <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+        <input type="email" placeholder="بريدك الإلكتروني" required id="newsletter-email" data-i18n-placeholder="news.placeholder">
+        <button type="submit" data-i18n="news.btn">اشترك</button>
+      </form>
+      <div class="newsletter-success" id="newsletter-success" data-i18n="news.success">
+        ✅ شكراً! تم اشتراكك في النشرة البريدية.
+      </div>
+    </div>
+
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <p data-i18n="contact.desc">هل لديك مشروع في ذهنك؟ أنا متاح لمناقشة استراتيجيتك الرقمية ومرافقتك لتحقيق أهدافك.</p>
+        <div class="contact-items">
+          <a href="tel:+213561739201" class="contact-item"><i class="fas fa-phone"></i> +213 561 739 201</a>
+          <a href="mailto:youcefahfir22@gmail.com" class="contact-item"><i class="fas fa-envelope"></i> youcefahfir22@gmail.com</a>
+          <div class="contact-item" style="cursor:default;"><i class="fas fa-location-dot"></i> <span data-i18n="contact.location">الجزائر — متاح في كل مكان</span></div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- ======================================== -->
+      <!-- FORMULAIRE CONTACT AVEC FORMSUBMIT.CO    -->
+      <!-- ======================================== -->
+      <form class="contact-form" id="contactForm" onsubmit="handleContact(event)">
+        <!-- Champ caché pour l'email de destination -->
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_subject" value="📩 Nouveau message depuis le portfolio Youcef Ahfir">
+        
+        <!-- Champs avec attributs name (obligatoires pour FormSubmit) -->
+        <input type="text" name="name" placeholder="اسمك" required id="contact-name" data-i18n-placeholder="contact.name">
+        <input type="email" name="email" placeholder="بريدك الإلكتروني" required id="contact-email" data-i18n-placeholder="contact.email">
+        <input type="text" name="subject" placeholder="الموضوع" id="contact-subject" data-i18n-placeholder="contact.subject">
+        <textarea name="message" placeholder="رسالتك..." required id="contact-message" data-i18n-placeholder="contact.message"></textarea>
+        <button type="submit" data-i18n="contact.btn">إرسال الرسالة ←</button>
+      </form>
+      <!-- ======================================== -->
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 <span>Youcef Ahfir</span> — <span data-i18n="footer.title">Community Manager & Web Developer</span>. <span data-i18n="footer.rights">جميع الحقوق محفوظة</span>.</p>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✅</span>
+    <span id="toast-message" data-i18n="toast.success">تم الإرسال بنجاح!</span>
+  </div>
+
+  <script>
+    // ================================================
+    // 1. TRADUCTIONS (AR, FR, EN)
+    // ================================================
+    const translations = {
+      ar: {
+        "nav.about": "من أنا",
+        "nav.services": "خدمات",
+        "nav.projects": "مشاريع",
+        "nav.reels": "Reels",
+        "nav.skills": "مهارات",
+        "nav.contact": "اتصل",
+        "nav.cta": "تواصل معي",
+        "hero.badge": "متاح لمشاريع جديدة",
+        "hero.name": "يوسف<br><span class=\"accent\">أخفير</span>",
+        "hero.sub": '<span class="highlight-text">Community Manager</span> • <span class="highlight-text">Web Developer</span> • <span class="highlight-text">Data Analyst</span><br>أحوِّل الأفكار إلى حضور رقمي مؤثر، وأحوِّل البيانات إلى استراتيجيات نمو.',
+        "hero.btn_projects": '<i class="fas fa-arrow-left"></i> مشاهدة المشاريع',
+        "hero.btn_contact": '<i class="fas fa-arrow-left"></i> تواصل معي',
+        "stat.projects": "مشروع منجز",
+        "stat.clients": "عميل راضٍ",
+        "stat.reach": "وصول مولّد",
+        "stat.experience": "سنوات خبرة",
+        "about.label": "من أنا",
+        "about.title": "نبذة عني",
+        "about.p1": '<strong>يوسف أخفير</strong> — حاصل على ليسانس في <strong>الاحتمالات والإحصاء</strong> من جامعة العلوم والتكنولوجيا هواري بومدين (USTHB). أجمع بين الخبرة التقنية في <strong>تحليل البيانات</strong> ومهارات قوية في <strong>تطوير الويب</strong> و<strong>التسويق الرقمي</strong>.',
+        "about.p2": 'شغوف بالأتمتة وتحسين العمليات، أتقن أدوات دعم القرار (Power BI) وتقنيات الويب لتصميم حلول فعالة، وتحويل البيانات إلى استراتيجيات نمو ملموسة.',
+        "about.highlights_title": "📋 أبرز الخبرات",
+        "cv.ooredoo_title": "متدرب",
+        "cv.ooredoo": "— Ooredoo Algérie (6 أشهر، 2024)",
+        "cv.condia_title": "متدرب",
+        "cv.condia": "— Condia (3 أشهر، 2023)",
+        "cv.freelance_title": "خبير E-commerce و Digital Marketing",
+        "cv.freelance": "— مستقل / مشاريع شخصية (2021 - الآن)",
+        "cv.admin_title": "موظف إداري",
+        "cv.admin": "— مدرسة خاصة، تيبازة (2022 - 2024)",
+        "cv.education_title": "ليسانس في الاحتمالات والإحصاء",
+        "cv.education": "— USTHB (2021) • معدل: 15.44",
+        "cv.languages_title": "اللغات:",
+        "cv.languages": "العربية (لغة أم)، الفرنسية، الإنجليزية",
+        "services.label": "ما أقدمه",
+        "services.title": "خدماتي",
+        "services.desc": "من الاستراتيجية إلى المحتوى، أُدير حضورك على وسائل التواصل الاجتماعي من الألف إلى الياء.",
+        "s1.title": "استراتيجية وسائل التواصل",
+        "s1.desc": "إعداد استراتيجيات مخصصة تتماشى مع أهداف عملك والجمهور المستهدف.",
+        "s2.title": "إنشاء المحتوى",
+        "s2.desc": "كتابة منشورات، ستوريات، وكابات جذابة لـ Instagram، Facebook، TikTok، LinkedIn.",
+        "s3.title": "إدارة المجتمع",
+        "s3.desc": "تنشيط وتنظيم مجتمعاتك، الرد على التعليقات والرسائل، وبناء الولاء.",
+        "s4.title": "تحليل البيانات والتقارير",
+        "s4.desc": "متابعة مؤشرات الأداء، تقارير شهرية مفصلة، وتحسين مستمر للأداء.",
+        "s5.title": "الإعلانات المدفوعة",
+        "s5.desc": "إنشاء وإدارة حملات Meta Ads و TikTok Ads مع تحسين العائد على الاستثمار.",
+        "s6.title": "تطوير الويب",
+        "s6.desc": "تصميم وتطوير مواقع إلكترونية، متاجر إلكترونية، وحلول ويب مخصصة.",
+        "projects.label": "المشاريع",
+        "projects.title": "مشاريع حديثة",
+        "projects.desc": "نماذج من التعاونات والحملات التي قمت بها.",
+        "p1.label": "E-commerce",
+        "p1.title": "متجر أزياء جزائري",
+        "p1.desc": "إدارة كاملة لوسائل التواصل الاجتماعي — إطلاق مجموعة مع 50K مشاهدة.",
+        "p1.before": "⬇️ قبل: 2.5% تفاعل",
+        "p1.after": "⬆️ بعد: <span class=\"highlight\">+280%</span> تفاعل",
+        "p2.label": "تعليم",
+        "p2.title": "مدرسة EVA للتكوين",
+        "p2.desc": "استراتيجية رقمية شاملة — إنشاء صفحة Facebook، حملات العودة إلى المدرسة.",
+        "p2.before": "⬇️ قبل: 0 تسجيل/شهر",
+        "p2.after": "⬆️ بعد: <span class=\"highlight\">+500</span> تسجيل",
+        "p3.label": "صحة",
+        "p3.title": "عيادة خاصة — الجزائر",
+        "p3.desc": "إعادة تصميم الحضور الرقمي، محتوى توعوي صحي.",
+        "p3.before": "⬇️ قبل: 200 متابع",
+        "p3.after": "⬆️ بعد: <span class=\"highlight\">+1.2K</span> متابع/شهر",
+        "p4.label": "مطاعم",
+        "p4.title": "مطعم — تيبازة",
+        "p4.desc": "إطلاق رقمي شامل، تصوير فوتوغرافي وفيديو، حملة افتتاح.",
+        "p4.before": "⬇️ قبل: 0 ظهور",
+        "p4.after": "⬆️ بعد: <span class=\"highlight\">100K+</span> ظهور",
+        "reels.label": "🎬 Reels & Vidéos",
+        "reels.title": "آخر الفيديوهات",
+        "reels.desc": "مقاطع فيديو حقيقية من قناتي على يوتيوب.",
+        "reels.note": "💡 يمكنك استبدال روابط الفيديوهات بروابطك الحقيقية من YouTube",
+        "reel1.title": "كيفية تسويق الأزياء عبر الإنترنت",
+        "reel1.sub": "نصائح عملية لزيادة مبيعات الملابس",
+        "reel2.title": "تحليل البيانات في التسويق الرقمي",
+        "reel2.sub": "كيف تستخدم Power BI لفهم جمهورك",
+        "reel3.title": "إطلاق حملة إعلانية ناجحة",
+        "reel3.sub": "خطوات بسيطة لزيادة المبيعات",
+        "canva.label": "تصميمات Canva",
+        "canva.title": "بعض الإبداعات",
+        "canva.desc": "منشورات، ستوريات، أغلفة وقوالب من تصميمي على Canva.",
+        "canva.item1": "منشور Instagram",
+        "canva.item2": "ستوري متحركة",
+        "canva.item3": "غلاف Facebook",
+        "canva.item4": "كاروسيل",
+        "canva.item5": "تقرير بصري",
+        "canva.item6": "صورة مصغرة Reel",
+        "canva.b1": "قالب",
+        "canva.b2": "Canva Pro",
+        "canva.b3": "هوية",
+        "canva.b4": "UGC",
+        "canva.b5": "تحليل",
+        "canva.b6": "TikTok",
+        "skills.label": "المهارات",
+        "skills.title": "مستواي",
+        "skills.desc": "إتقان المنصات، الأدوات، وتقنيات التسويق الرقمي.",
+        "sk1.title": "📱 منصات التواصل",
+        "sk2.title": "💻 تقنيات ويب وبرمجة",
+        "sk3.title": "📊 تسويق وتحليل",
+        "sk3.s1": "استراتيجية رقمية",
+        "tools.label": "الأدوات المستخدمة",
+        "contact.label": "اتصل بي",
+        "contact.title": "لنعمل معاً",
+        "contact.desc": "هل لديك مشروع في ذهنك؟ أنا متاح لمناقشة استراتيجيتك الرقمية ومرافقتك لتحقيق أهدافك.",
+        "contact.location": "الجزائر — متاح في كل مكان",
+        "contact.name": "اسمك",
+        "contact.email": "بريدك الإلكتروني",
+        "contact.subject": "الموضوع",
+        "contact.message": "رسالتك...",
+        "contact.btn": "إرسال الرسالة ←",
+        "news.title": "📬 ابقَ على اطلاع",
+        "news.desc": "اشترك لتصلك نصائحي، دراسات الحالة، والعروض الحصرية مباشرة إلى بريدك الإلكتروني.",
+        "news.placeholder": "بريدك الإلكتروني",
+        "news.btn": "اشترك",
+        "news.success": "✅ شكراً! تم اشتراكك في النشرة البريدية.",
+        "footer.title": "Community Manager & Web Developer",
+        "footer.rights": "جميع الحقوق محفوظة",
+        "toast.success": "تم إرسال رسالتك بنجاح! سأرد عليك قريباً."
+      },
+      fr: {
+        "nav.about": "À propos",
+        "nav.services": "Services",
+        "nav.projects": "Projets",
+        "nav.reels": "Reels",
+        "nav.skills": "Compétences",
+        "nav.contact": "Contact",
+        "nav.cta": "Collaborer",
+        "hero.badge": "Disponible pour de nouveaux projets",
+        "hero.name": "Youcef<br><span class=\"accent\">Ahfir</span>",
+        "hero.sub": '<span class="highlight-text">Community Manager</span> • <span class="highlight-text">Web Developer</span> • <span class="highlight-text">Data Analyst</span><br>Je transforme vos idées en présence digitale percutante, et les données en stratégies de croissance.',
+        "hero.btn_projects": '<i class="fas fa-arrow-right"></i> Voir les projets',
+        "hero.btn_contact": '<i class="fas fa-arrow-right"></i> Me contacter',
+        "stat.projects": "Projets réalisés",
+        "stat.clients": "Clients satisfaits",
+        "stat.reach": "Reach généré",
+        "stat.experience": "Années d'expérience",
+        "about.label": "À propos",
+        "about.title": "Qui suis-je ?",
+        "about.p1": '<strong>Youcef Ahfir</strong> — Diplômé en <strong>Probabilités et Statistique</strong> de l\'USTHB. Je combine une expertise technique en <strong>analyse de données</strong> avec des compétences solides en <strong>Développement Web</strong> et <strong>Marketing Digital</strong>.',
+        "about.p2": 'Passionné par l\'automatisation et l\'optimisation des processus, je maîtrise les outils d\'aide à la décision (Power BI) et les technologies web pour concevoir des solutions performantes.',
+        "about.highlights_title": "📋 Expériences clés",
+        "cv.ooredoo_title": "Stagiaire",
+        "cv.ooredoo": "— Ooredoo Algérie (6 mois, 2024)",
+        "cv.condia_title": "Stagiaire",
+        "cv.condia": "— Condia (3 mois, 2023)",
+        "cv.freelance_title": "Expert E-commerce & Digital Marketing",
+        "cv.freelance": "— Freelance / Projets personnels (2021 - Présent)",
+        "cv.admin_title": "Agent Administratif",
+        "cv.admin": "— École privée, Tipaza (2022 - 2024)",
+        "cv.education_title": "Licence en Probabilités et Statistique",
+        "cv.education": "— USTHB (2021) • Mention: 15.44",
+        "cv.languages_title": "Langues:",
+        "cv.languages": "Arabe (maternelle), Français, Anglais",
+        "services.label": "Ce que je fais",
+        "services.title": "Mes services",
+        "services.desc": "De la stratégie au contenu, je gère votre présence sur les réseaux sociaux de A à Z.",
+        "s1.title": "Stratégie Social Media",
+        "s1.desc": "Élaboration de stratégies personnalisées alignées avec vos objectifs business et votre audience cible.",
+        "s2.title": "Création de Contenu",
+        "s2.desc": "Rédaction de posts, stories et captions engageants pour Instagram, Facebook, TikTok, LinkedIn.",
+        "s3.title": "Community Management",
+        "s3.desc": "Animation et modération de vos communautés, réponse aux commentaires et messages, fidélisation.",
+        "s4.title": "Analyse & Reporting",
+        "s4.desc": "Suivi des KPIs, rapports mensuels détaillés et optimisation continue des performances.",
+        "s5.title": "Publicité Payante",
+        "s5.desc": "Création et gestion de campagnes Meta Ads et TikTok Ads avec optimisation du ROI.",
+        "s6.title": "Développement Web",
+        "s6.desc": "Conception et développement de sites web, boutiques en ligne et solutions web sur mesure.",
+        "projects.label": "Portfolio",
+        "projects.title": "Projets récents",
+        "projects.desc": "Quelques exemples de collaborations et campagnes réalisées.",
+        "p1.label": "E-commerce",
+        "p1.title": "Boutique Mode Algéroise",
+        "p1.desc": "Gestion complète des réseaux sociaux — lancement de collection avec 50K vues.",
+        "p1.before": "⬇️ Avant: 2.5% engagement",
+        "p1.after": "⬆️ Après: <span class=\"highlight\">+280%</span> d'engagement",
+        "p2.label": "Éducation",
+        "p2.title": "École de Formation EVA",
+        "p2.desc": "Stratégie digitale complète — création de la page Facebook, campagnes de rentrée.",
+        "p2.before": "⬇️ Avant: 0 inscriptions/mois",
+        "p2.after": "⬆️ Après: <span class=\"highlight\">+500</span> inscriptions",
+        "p3.label": "Santé",
+        "p3.title": "Clinique Privée — Alger",
+        "p3.desc": "Refonte de la présence digitale, contenus éducatifs santé.",
+        "p3.before": "⬇️ Avant: 200 abonnés",
+        "p3.after": "⬆️ Après: <span class=\"highlight\">+1.2K</span> abonnés/mois",
+        "p4.label": "Restauration",
+        "p4.title": "Restaurant — Tipaza",
+        "p4.desc": "Lancement digital complet, shooting photos & vidéos, campagne d'ouverture.",
+        "p4.before": "⬇️ Avant: 0 visibilité",
+        "p4.after": "⬆️ Après: <span class=\"highlight\">100K+</span> impressions",
+        "reels.label": "🎬 Reels & Vidéos",
+        "reels.title": "Dernières vidéos",
+        "reels.desc": "Vidéos réelles de ma chaîne YouTube.",
+        "reels.note": "💡 Vous pouvez remplacer les liens vidéo par vos liens réels YouTube",
+        "reel1.title": "Comment commercialiser la mode en ligne",
+        "reel1.sub": "Conseils pratiques pour augmenter les ventes de vêtements",
+        "reel2.title": "Analyse de données en marketing digital",
+        "reel2.sub": "Comment utiliser Power BI pour comprendre votre audience",
+        "reel3.title": "Lancer une campagne publicitaire réussie",
+        "reel3.sub": "Étapes simples pour augmenter les ventes",
+        "canva.label": "Designs Canva",
+        "canva.title": "Quelques créations",
+        "canva.desc": "Posts, stories, covers et templates réalisés sur Canva.",
+        "canva.item1": "Post Instagram",
+        "canva.item2": "Story animée",
+        "canva.item3": "Cover Facebook",
+        "canva.item4": "Carrousel",
+        "canva.item5": "Rapport visuel",
+        "canva.item6": "Thumbnail Reel",
+        "canva.b1": "Template",
+        "canva.b2": "Canva Pro",
+        "canva.b3": "Branding",
+        "canva.b4": "UGC",
+        "canva.b5": "Analytics",
+        "canva.b6": "TikTok",
+        "skills.label": "Compétences",
+        "skills.title": "Mon niveau",
+        "skills.desc": "Maîtrise des plateformes, outils et techniques du digital marketing.",
+        "sk1.title": "📱 Plateformes",
+        "sk2.title": "💻 Web & Programmation",
+        "sk3.title": "📊 Marketing & Analyse",
+        "sk3.s1": "Stratégie digitale",
+        "tools.label": "Outils utilisés",
+        "contact.label": "Contact",
+        "contact.title": "Travaillons ensemble",
+        "contact.desc": "Vous avez un projet en tête ? Je suis disponible pour discuter de votre stratégie digitale et vous accompagner vers vos objectifs.",
+        "contact.location": "Algérie — disponible partout",
+        "contact.name": "Votre nom",
+        "contact.email": "Votre email",
+        "contact.subject": "Sujet",
+        "contact.message": "Votre message...",
+        "contact.btn": "Envoyer le message →",
+        "news.title": "📬 Restez informé",
+        "news.desc": "Recevez mes conseils, études de cas et offres exclusives directement dans votre boîte mail.",
+        "news.placeholder": "Votre email",
+        "news.btn": "S'inscrire",
+        "news.success": "✅ Merci ! Vous êtes inscrit à la newsletter.",
+        "footer.title": "Community Manager & Web Developer",
+        "footer.rights": "Tous droits réservés",
+        "toast.success": "Votre message a été envoyé avec succès ! Je vous répondrai bientôt."
+      },
+      en: {
+        "nav.about": "About",
+        "nav.services": "Services",
+        "nav.projects": "Projects",
+        "nav.reels": "Reels",
+        "nav.skills": "Skills",
+        "nav.contact": "Contact",
+        "nav.cta": "Collaborate",
+        "hero.badge": "Available for new projects",
+        "hero.name": "Youcef<br><span class=\"accent\">Ahfir</span>",
+        "hero.sub": '<span class="highlight-text">Community Manager</span> • <span class="highlight-text">Web Developer</span> • <span class="highlight-text">Data Analyst</span><br>I turn ideas into impactful digital presence, and data into growth strategies.',
+        "hero.btn_projects": '<i class="fas fa-arrow-right"></i> View Projects',
+        "hero.btn_contact": '<i class="fas fa-arrow-right"></i> Contact Me',
+        "stat.projects": "Projects Done",
+        "stat.clients": "Happy Clients",
+        "stat.reach": "Reach Generated",
+        "stat.experience": "Years Experience",
+        "about.label": "About",
+        "about.title": "Who am I?",
+        "about.p1": '<strong>Youcef Ahfir</strong> — Holds a Bachelor\'s degree in <strong>Probability and Statistics</strong> from USTHB. I combine technical expertise in <strong>Data Analysis</strong> with strong skills in <strong>Web Development</strong> and <strong>Digital Marketing</strong>.',
+        "about.p2": 'Passionate about automation and process optimization, I master decision-support tools (Power BI) and web technologies to design effective solutions and transform data into growth strategies.',
+        "about.highlights_title": "📋 Key Experiences",
+        "cv.ooredoo_title": "Intern",
+        "cv.ooredoo": "— Ooredoo Algérie (6 months, 2024)",
+        "cv.condia_title": "Intern",
+        "cv.condia": "— Condia (3 months, 2023)",
+        "cv.freelance_title": "E-commerce & Digital Marketing Expert",
+        "cv.freelance": "— Freelance / Personal Projects (2021 - Present)",
+        "cv.admin_title": "Administrative Agent",
+        "cv.admin": "— Private School, Tipaza (2022 - 2024)",
+        "cv.education_title": "Bachelor in Probability and Statistics",
+        "cv.education": "— USTHB (2021) • Grade: 15.44",
+        "cv.languages_title": "Languages:",
+        "cv.languages": "Arabic (Native), French, English",
+        "services.label": "What I Do",
+        "services.title": "My Services",
+        "services.desc": "From strategy to content, I manage your social media presence from A to Z.",
+        "s1.title": "Social Media Strategy",
+        "s1.desc": "Development of customized strategies aligned with your business goals and target audience.",
+        "s2.title": "Content Creation",
+        "s2.desc": "Writing engaging posts, stories, and captions for Instagram, Facebook, TikTok, LinkedIn.",
+        "s3.title": "Community Management",
+        "s3.desc": "Engagement and moderation of your communities, responding to comments and messages, building loyalty.",
+        "s4.title": "Data Analysis & Reporting",
+        "s4.desc": "KPI tracking, detailed monthly reports, and continuous performance optimization.",
+        "s5.title": "Paid Advertising",
+        "s5.desc": "Creation and management of Meta Ads and TikTok Ads campaigns with ROI optimization.",
+        "s6.title": "Web Development",
+        "s6.desc": "Design and development of websites, e-commerce stores, and custom web solutions.",
+        "projects.label": "Portfolio",
+        "projects.title": "Recent Projects",
+        "projects.desc": "Some examples of collaborations and campaigns I've worked on.",
+        "p1.label": "E-commerce",
+        "p1.title": "Algiers Fashion Store",
+        "p1.desc": "Complete social media management — collection launch with 50K views.",
+        "p1.before": "⬇️ Before: 2.5% engagement",
+        "p1.after": "⬆️ After: <span class=\"highlight\">+280%</span> engagement",
+        "p2.label": "Education",
+        "p2.title": "EVA Training School",
+        "p2.desc": "Complete digital strategy — Facebook page creation, back-to-school campaigns.",
+        "p2.before": "⬇️ Before: 0 enrollments/month",
+        "p2.after": "⬆️ After: <span class=\"highlight\">+500</span> enrollments",
+        "p3.label": "Healthcare",
+        "p3.title": "Private Clinic — Algiers",
+        "p3.desc": "Digital presence redesign, educational health content.",
+        "p3.before": "⬇️ Before: 200 followers",
+        "p3.after": "⬆️ After: <span class=\"highlight\">+1.2K</span> followers/month",
+        "p4.label": "Restaurant",
+        "p4.title": "Restaurant — Tipaza",
+        "p4.desc": "Full digital launch, photo & video shooting, opening campaign.",
+        "p4.before": "⬇️ Before: 0 visibility",
+        "p4.after": "⬆️ After: <span class=\"highlight\">100K+</span> impressions",
+        "reels.label": "🎬 Reels & Videos",
+        "reels.title": "Latest Videos",
+        "reels.desc": "Real videos from my YouTube channel.",
+        "reels.note": "💡 You can replace the video links with your real YouTube links",
+        "reel1.title": "How to Market Fashion Online",
+        "reel1.sub": "Practical tips to increase clothing sales",
+        "reel2.title": "Data Analysis in Digital Marketing",
+        "reel2.sub": "How to use Power BI to understand your audience",
+        "reel3.title": "Launching a Successful Ad Campaign",
+        "reel3.sub": "Simple steps to increase sales",
+        "canva.label": "Canva Designs",
+        "canva.title": "Some Creations",
+        "canva.desc": "Posts, stories, covers, and templates designed on Canva.",
+        "canva.item1": "Instagram Post",
+        "canva.item2": "Animated Story",
+        "canva.item3": "Facebook Cover",
+        "canva.item4": "Carousel",
+        "canva.item5": "Visual Report",
+        "canva.item6": "Reel Thumbnail",
+        "canva.b1": "Template",
+        "canva.b2": "Canva Pro",
+        "canva.b3": "Branding",
+        "canva.b4": "UGC",
+        "canva.b5": "Analytics",
+        "canva.b6": "TikTok",
+        "skills.label": "Skills",
+        "skills.title": "My Level",
+        "skills.desc": "Mastery of platforms, tools, and digital marketing techniques.",
+        "sk1.title": "📱 Social Platforms",
+        "sk2.title": "💻 Web & Programming",
+        "sk3.title": "📊 Marketing & Analysis",
+        "sk3.s1": "Digital Strategy",
+        "tools.label": "Tools Used",
+        "contact.label": "Contact",
+        "contact.title": "Let's Work Together",
+        "contact.desc": "Have a project in mind? I'm available to discuss your digital strategy and help you achieve your goals.",
+        "contact.location": "Algeria — available everywhere",
+        "contact.name": "Your Name",
+        "contact.email": "Your Email",
+        "contact.subject": "Subject",
+        "contact.message": "Your Message...",
+        "contact.btn": "Send Message →",
+        "news.title": "📬 Stay Informed",
+        "news.desc": "Receive my tips, case studies, and exclusive offers directly in your inbox.",
+        "news.placeholder": "Your Email",
+        "news.btn": "Subscribe",
+        "news.success": "✅ Thank you! You're subscribed to the newsletter.",
+        "footer.title": "Community Manager & Web Developer",
+        "footer.rights": "All rights reserved",
+        "toast.success": "Your message has been sent successfully! I'll get back to you soon."
+      }
+    };
+
+    let currentLang = 'ar';
+
+    function switchLang(lang) {
+      currentLang = lang;
+      document.body.className = 'lang-' + lang;
+      if (lang === 'ar') {
+        document.documentElement.dir = 'rtl';
+        document.documentElement.lang = 'ar';
+      } else {
+        document.documentElement.dir = 'ltr';
+        document.documentElement.lang = lang;
+      }
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (translations[lang] && translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (translations[lang] && translations[lang][key]) {
+          el.placeholder = translations[lang][key];
+        }
+      });
+    }
+
+    // ================================================
+    // 2. SKILL BARS (Animation au défilement)
+    // ================================================
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bars = entry.target.querySelectorAll('.skill-bar');
+          bars.forEach((bar, index) => {
+            setTimeout(() => {
+              const width = bar.getAttribute('data-w');
+              if (width) bar.style.width = width + '%';
+            }, 120 + index * 60);
+          });
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('.skills-wrap').forEach(el => skillObserver.observe(el));
+
+    // ================================================
+    // 3. TOAST (Notification)
+    // ================================================
+    function showToast(message, isSuccess = true) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.className = 'toast show' + (isSuccess ? ' success' : '');
+      clearTimeout(toast._hideTimeout);
+      toast._hideTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 5000);
+    }
+
+    // ================================================
+    // 4. NEWSLETTER (Simulation)
+    // ================================================
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      const email = input.value.trim();
+      if (!email) return;
+      console.log('📬 Newsletter inscription:', email);
+      const successMsg = document.getElementById('newsletter-success');
+      successMsg.classList.add('show');
+      input.value = '';
+      const msg = translations[currentLang]['news.success'] || '✅ Merci !';
+      showToast(msg);
+      setTimeout(() => successMsg.classList.remove('show'), 5000);
+    }
+
+    // ================================================
+    // 5. CONTACT FORM (FormSubmit.co avec fetch)
+    // ================================================
+    function handleContact(e) {
+      e.preventDefault();
+
+      const form = document.getElementById('contactForm');
+      const formData = new FormData(form);
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+
+      // Désactiver le bouton pendant l'envoi
+      btn.disabled = true;
+      btn.textContent = '⏳ Envoi...';
+
+      // Envoyer les données à FormSubmit via fetch (pas de rechargement)
+      fetch('https://formsubmit.co/ajax/youcefahfir22@gmail.com', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => {
+        if (response.ok) {
+          // Succès
+          const successMsg = translations[currentLang]['toast.success'] || 'Message envoyé avec succès !';
+          showToast('✅ ' + successMsg);
+          form.reset();
+        } else {
+          // Erreur serveur
+          showToast('❌ Une erreur est survenue. Veuillez réessayer.', false);
+        }
+      })
+      .catch(error => {
+        console.error('Erreur:', error);
+        showToast('❌ Erreur de connexion. Vérifiez votre réseau.', false);
+      })
+      .finally(() => {
+        // Réactiver le bouton
+        btn.disabled = false;
+        btn.textContent = originalText;
+      });
+    }
+  </script>
+</body>
+</html>
